@@ -1,0 +1,14 @@
+{
+  "dentro": [
+    { "pregunta": "¿Cuántos días tengo para devolver un producto?", "debe_aparecer": "devoluciones.md" },
+    { "pregunta": "¿Cuánto cuesta el envío estándar?", "debe_aparecer": "envios.md" },
+    { "pregunta": "¿Puedo pagar contra entrega?", "debe_aparecer": "pagos.md" },
+    { "pregunta": "Me cobraron dos veces, qué hago", "debe_aparecer": "pagos.md" },
+    { "pregunta": "¿Cuánto tarda el reembolso?", "debe_aparecer": "devoluciones.md" }
+  ],
+  "fuera": [
+    "¿Cuál es la capital de Francia?",
+    "¿Tienen sucursal en Madrid?",
+    "¿Cómo cocino arroz?"
+  ]
+}

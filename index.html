@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi chatbot</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 680px; margin: 0 auto; padding: 20px; }
+  #log p { padding: 10px 12px; border-radius: 8px; margin: 8px 0; white-space: pre-wrap; }
+  .yo { background: #e6f7f5; margin-left: 15%; } .bot { background: #f1f5f9; margin-right: 15%; } .error { background: #fff1f2; color: #b00020; }
+  form { display: flex; gap: 8px; } input { flex: 1; padding: 10px; font-size: 16px; } button { padding: 10px 16px; font-size: 16px; }
+  small { color: #555; }
+</style>
+</head>
+<body>
+<h1>Mi chatbot</h1>
+<p><small>Responde solo con los documentos de la carpeta datos. Cambia este título y este texto por los de tu proyecto.</small></p>
+<div id="log" role="log" aria-live="polite"></div>
+<form id="f"><input id="q" maxlength="500" placeholder="Escribe tu pregunta" required autocomplete="off"><button>Enviar</button></form>
+<script>
+  const log = document.getElementById("log");
+  const add = (clase, texto) => { const p = document.createElement("p"); p.className = clase; p.textContent = texto; log.appendChild(p); return p; };
+  document.getElementById("f").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = document.getElementById("q"); const mensaje = q.value.trim(); if (!mensaje) return; q.value = "";
+    add("yo", mensaje); const espera = add("bot", "Buscando...");
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mensaje }) });
+      const d = await r.json();
+      if (!r.ok) { espera.className = "error"; espera.textContent = d.error || "Error"; return; }
+      espera.textContent = d.respuesta + (d.fuentes?.length ? "\n\nFuente: " + d.fuentes.join(", ") : "");
+    } catch { espera.className = "error"; espera.textContent = "No pude conectarme."; }
+  });
+</script>
+</body>
+</html>
